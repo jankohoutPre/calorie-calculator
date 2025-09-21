@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalorická kalkulačka</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    input, select, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    #vysledek {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 60%;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kalorická kalkulačka</h1>
+
+  <label for="jidlo">Vyber jídlo:</label>
+  <select id="jidlo">
+    <option value="rice">Rýže (100g = 130 kcal)</option>
+    <option value="chicken">Kuřecí maso (100g = 165 kcal)</option>
+    <option value="bread">Chléb (100g = 250 kcal)</option>
+    <option value="apple">Jablko (100g = 52 kcal)</option>
+    <option value="egg">Vejce (1 ks ~ 70 kcal)</option>
+  </select>
+
+  <label for="gramy">Množství (g / ks):</label>
+  <input type="number" id="gramy" value="100">
+
+  <button onclick="pridatJidlo()">Přidat</button>
+
+  <div id="vysledek">Celkem: 0 kcal</div>
+
+  <table id="tabulka">
+    <tr>
+      <th>Jídlo</th>
+      <th>Množství</th>
+      <th>Kalorie</th>
+    </tr>
+  </table>
+
+  <script>
+    const potraviny = {
+      rice: 1.3,      // kcal na gram
+      chicken: 1.65,
+      bread: 2.5,
+      apple: 0.52,
+      egg: 70         // kcal na kus
+    };
+
+    let celkem = 0;
+
+    function pridatJidlo() {
+      const jidlo = document.getElementById("jidlo").value;
+      const gramy = parseFloat(document.getElementById("gramy").value);
+
+      let kcal = 0;
+      if (jidlo === "egg") {
+        kcal = potraviny[jidlo] * gramy; // gramy = kusy
+      } else {
+        kcal = potraviny[jidlo] * gramy;
+      }
+
+      celkem += kcal;
+
+      // Přidat řádek do tabulky
+      const tabulka = document.getElementById("tabulka");
+      const row = tabulka.insertRow();
+      row.insertCell(0).innerText = document.getElementById("jidlo").options[document.getElementById("jidlo").selectedIndex].text;
+      row.insertCell(1).innerText = gramy;
+      row.insertCell(2).innerText = Math.round(kcal) + " kcal";
+
+      document.getElementById("vysledek").innerText = "Celkem: " + Math.round(celkem) + " kcal";
+    }
+  </script>
+</body>
+</html>
